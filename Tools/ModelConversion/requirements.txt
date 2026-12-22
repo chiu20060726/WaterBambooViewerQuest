@@ -1,0 +1,11 @@
+coremltools==9.0
+numpy==2.3.5
+onnx==1.23.2
+onnxruntime==1.31.0
+onnxslim==0.1.98
+opencv-python-headless==5.0.0.93
+pillow==13.0.0
+protobuf==7.36.2
+torch==2.9.0
+torchvision==0.24.0
+ultralytics==8.4.26

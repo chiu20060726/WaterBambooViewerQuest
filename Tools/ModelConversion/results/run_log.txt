@@ -1,0 +1,75 @@
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/Users/jerrylan/Unity/WaterBamboo/WaterBambooViewerQuest/Tools/ModelConversion/cfg/ultralytics/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+[1] spec: neuralNetwork {'name': 'image', 'kind': 'image', 'width': 640, 'height': 640, 'colorSpace': 'RGB', 'size_flexibility': None} [{'feature': 'image', 'type': 'scaler', 'channelScale': 0.003921568859368563, 'redBias': 0.0, 'greenBias': 0.0, 'blueBias': 0.0, 'grayBias': 0.0}]
+    layer types: {'convolution': 111, 'activation': 98, 'multiply': 95, 'splitND': 13, 'add': 24, 'concat': 19, 'pooling': 3, 'reshapeStatic': 18, 'batchedMatmul': 4, 'softmaxND': 2, 'upsample': 2, 'concatND': 7, 'loadConstantND': 4, 'multiplyBroadcastable': 2, 'slice': 2, 'transpose': 1, 'reduceMax': 1, 'topK': 2, 'expandDims': 3, 'gatherAlongAxis': 3, 'stack': 1, 'gatherND': 1, 'tile': 2}
+[2] mapped 111 convs / 2467347 params; constants identical: {'anchor_points[1,2,8400]': 0.0, 'kpt_anchors[2,8400] (1121)': 0.0, 'strides[1,8400] (1120)': 0.0, 'batch_index_zeros[1,300]': 0.0}
+[3] CoreML vs torch  photo_upright_centercrop        pre-topk |d| box 2.4e-04px score 6.6e-07 kpt 1.5e-04px vis 1.8e-06 | final(anchor-aligned) box 2.4e-04 score 6.6e-07 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 1/1 agree=True
+[3] CoreML vs torch  photo_rawsensor_centercrop      pre-topk |d| box 2.4e-04px score 2.4e-08 kpt 1.9e-04px vis 2.9e-06 | final(anchor-aligned) box 1.5e-04 score 2.4e-08 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+[3] CoreML vs torch  photo_upright_stretch_nocrop    pre-topk |d| box 1.8e-04px score 6.0e-08 kpt 1.2e-04px vis 2.0e-06 | final(anchor-aligned) box 1.5e-04 score 6.0e-08 | ranks 298/300 common 300 maxS(non-common) 0.0e+00 | dets 1/1 agree=True
+[3] CoreML vs torch  photo_upright_letterbox_nocrop  pre-topk |d| box 3.4e-04px score 6.0e-08 kpt 1.8e-04px vis 2.3e-06 | final(anchor-aligned) box 3.1e-04 score 6.0e-08 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 1/1 agree=True
+[3] CoreML vs torch  noise_uniform_seed1234          pre-topk |d| box 3.1e-04px score 5.6e-09 kpt 1.8e-04px vis 2.1e-06 | final(anchor-aligned) box 2.4e-04 score 5.6e-09 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+[3] CoreML vs torch  noise_uniform_seed1234b         pre-topk |d| box 3.1e-04px score 9.9e-09 kpt 1.2e-04px vis 2.1e-06 | final(anchor-aligned) box 3.1e-04 score 9.9e-09 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+[3] CoreML vs torch  noise_lowfreq                   pre-topk |d| box 2.4e-04px score 5.0e-07 kpt 2.7e-04px vis 5.0e-06 | final(anchor-aligned) box 2.1e-04 score 5.0e-07 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+[3] CoreML vs torch  gradient_rgb                    pre-topk |d| box 1.5e-04px score 3.4e-07 kpt 1.2e-04px vis 2.2e-06 | final(anchor-aligned) box 1.1e-04 score 3.4e-07 | ranks 296/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+[3] CoreML vs torch  gradient_radial_stripes         pre-topk |d| box 3.1e-04px score 3.5e-09 kpt 2.0e-04px vis 1.8e-06 | final(anchor-aligned) box 2.6e-04 score 3.5e-09 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+[3] CoreML vs torch  flat_gray114                    pre-topk |d| box 2.4e-04px score 2.6e-07 kpt 1.8e-04px vis 1.6e-06 | final(anchor-aligned) box 1.8e-04 score 2.6e-07 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+[4] Locate.onnx: stripped default attrs {'MaxPool.ceil_mode': 3, 'Resize.cubic_coeff_a': 2}; outputs bit-identical to raw exporter file: True
+[4] Locate_1280.onnx: stripped default attrs {'MaxPool.ceil_mode': 3, 'Resize.cubic_coeff_a': 2}; outputs bit-identical to raw exporter file: True
+[4] Locate.onnx: [{'name': 'images', 'dtype': 'FLOAT', 'shape': [1, 3, 640, 640]}] -> [{'name': 'output0', 'dtype': 'FLOAT', 'shape': [1, 300, 18]}] opset=[{'domain': 'ai.onnx', 'version': 17}]
+    ops: {'Add': 22, 'Cast': 1, 'Concat': 26, 'Conv': 111, 'Flatten': 2, 'Gather': 1, 'GatherElements': 3, 'MatMul': 4, 'MaxPool': 3, 'Mod': 1, 'Mul': 97, 'ReduceMax': 1, 'Reshape': 17, 'Resize': 2, 'Sigmoid': 95, 'Slice': 4, 'Softmax': 2, 'Split': 12, 'Sub': 1, 'Tile': 3, 'TopK': 2, 'Transpose': 5, 'Unsqueeze': 3}
+    Sentis GPUCompute problems: none; expected import warnings: none (raw exporter file would give 5)
+[4] Locate_1280.onnx: [{'name': 'images', 'dtype': 'FLOAT', 'shape': [1, 3, 1280, 1280]}] -> [{'name': 'output0', 'dtype': 'FLOAT', 'shape': [1, 300, 18]}] opset=[{'domain': 'ai.onnx', 'version': 17}]
+    ops: {'Add': 22, 'Cast': 1, 'Concat': 26, 'Conv': 111, 'Flatten': 2, 'Gather': 1, 'GatherElements': 3, 'MatMul': 4, 'MaxPool': 3, 'Mod': 1, 'Mul': 97, 'ReduceMax': 1, 'Reshape': 17, 'Resize': 2, 'Sigmoid': 95, 'Slice': 4, 'Softmax': 2, 'Split': 12, 'Sub': 1, 'Tile': 3, 'TopK': 2, 'Transpose': 5, 'Unsqueeze': 3}
+    Sentis GPUCompute problems: none; expected import warnings: none (raw exporter file would give 5)
+[5] ONNX640 vs CoreML  photo_upright_centercrop        pre-topk |d| box 2.1e-04px score 2.5e-06 kpt 2.0e-04px vis 2.4e-06 | final(anchor-aligned) box 2.1e-04 score 2.5e-06 | ranks 46/300 common 270 maxS(non-common) 2.7e-07 | dets 1/1 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 300/300, score max|d| 3.8e-06; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  photo_rawsensor_centercrop      pre-topk |d| box 3.4e-04px score 1.4e-07 kpt 3.1e-04px vis 3.9e-06 | final(anchor-aligned) box 3.4e-04 score 9.8e-08 | ranks 167/300 common 297 maxS(non-common) 9.8e-07 | dets 0/0 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 300/300, score max|d| 4.4e-08; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  photo_upright_stretch_nocrop    pre-topk |d| box 4.0e-04px score 1.8e-07 kpt 2.4e-04px vis 3.3e-06 | final(anchor-aligned) box 1.8e-04 score 1.8e-07 | ranks 53/300 common 287 maxS(non-common) 3.3e-07 | dets 1/1 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 298/300, score max|d| 3.0e-07; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  photo_upright_letterbox_nocrop  pre-topk |d| box 2.4e-04px score 1.4e-07 kpt 2.4e-04px vis 2.8e-06 | final(anchor-aligned) box 2.4e-04 score 7.5e-08 | ranks 45/300 common 284 maxS(non-common) 2.7e-07 | dets 1/1 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 300/300, score max|d| 6.0e-08; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  noise_uniform_seed1234          pre-topk |d| box 4.9e-04px score 1.3e-07 kpt 2.9e-04px vis 3.2e-06 | final(anchor-aligned) box 4.9e-04 score 1.0e-07 | ranks 107/300 common 288 maxS(non-common) 3.1e-07 | dets 0/0 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 300/300, score max|d| 1.9e-09; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  noise_uniform_seed1234b         pre-topk |d| box 4.3e-04px score 1.3e-07 kpt 2.9e-04px vis 3.8e-06 | final(anchor-aligned) box 4.3e-04 score 8.5e-08 | ranks 87/300 common 288 maxS(non-common) 2.7e-07 | dets 0/0 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 300/300, score max|d| 3.4e-09; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  noise_lowfreq                   pre-topk |d| box 4.3e-04px score 8.4e-07 kpt 4.1e-04px vis 8.1e-06 | final(anchor-aligned) box 3.7e-04 score 8.4e-07 | ranks 229/300 common 299 maxS(non-common) 4.4e-06 | dets 0/0 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 300/300, score max|d| 1.7e-07; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  gradient_rgb                    pre-topk |d| box 3.7e-04px score 5.7e-07 kpt 4.7e-04px vis 8.2e-06 | final(anchor-aligned) box 2.1e-04 score 5.7e-07 | ranks 296/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 296/300, score max|d| 3.7e-07; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  gradient_radial_stripes         pre-topk |d| box 4.0e-04px score 1.3e-07 kpt 3.4e-04px vis 5.5e-06 | final(anchor-aligned) box 4.0e-04 score 1.0e-07 | ranks 198/300 common 299 maxS(non-common) 1.5e-06 | dets 0/0 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 300/300, score max|d| 4.7e-09; vs CoreML: ranks 300/300
+[5] ONNX640 vs CoreML  flat_gray114                    pre-topk |d| box 3.1e-04px score 1.4e-07 kpt 2.4e-04px vis 1.6e-06 | final(anchor-aligned) box 3.1e-04 score 1.1e-07 | ranks 281/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX640(exact-sigmoid) vs torch: ranks 298/300, score max|d| 1.6e-07; vs CoreML: ranks 298/300
+[5] ONNX1280 vs torch1280 photo_upright_centercrop     pre-topk |d| box 4.3e-04px score 3.4e-07 kpt 3.1e-04px vis 3.8e-06 | final(anchor-aligned) box 3.4e-04 score 3.4e-07 | ranks 270/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 300/300, score max|d| 4.9e-07
+[5] ONNX1280 vs torch1280 photo_rawsensor_centercrop   pre-topk |d| box 7.3e-04px score 1.0e-06 kpt 3.7e-04px vis 6.7e-06 | final(anchor-aligned) box 2.4e-04 score 1.0e-06 | ranks 292/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 300/300, score max|d| 2.4e-06
+[5] ONNX1280 vs torch1280 photo_upright_stretch_nocrop pre-topk |d| box 6.7e-04px score 9.3e-07 kpt 3.7e-04px vis 4.1e-06 | final(anchor-aligned) box 3.1e-04 score 9.3e-07 | ranks 275/300 common 300 maxS(non-common) 0.0e+00 | dets 1/1 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 300/300, score max|d| 7.8e-07
+[5] ONNX1280 vs torch1280 photo_upright_letterbox_nocrop pre-topk |d| box 3.7e-04px score 2.4e-07 kpt 2.9e-04px vis 4.8e-06 | final(anchor-aligned) box 2.9e-04 score 2.4e-07 | ranks 192/300 common 299 maxS(non-common) 5.1e-06 | dets 1/1 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 298/300, score max|d| 4.2e-07
+[5] ONNX1280 vs torch1280 noise_uniform_seed1234       pre-topk |d| box 6.1e-04px score 1.4e-07 kpt 2.8e-04px vis 4.1e-06 | final(anchor-aligned) box 3.7e-04 score 1.1e-07 | ranks 191/300 common 299 maxS(non-common) 5.9e-06 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 300/300, score max|d| 3.2e-09
+[5] ONNX1280 vs torch1280 noise_uniform_seed1234b      pre-topk |d| box 6.1e-04px score 1.4e-07 kpt 2.4e-04px vis 3.3e-06 | final(anchor-aligned) box 3.1e-04 score 9.8e-08 | ranks 145/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 300/300, score max|d| 1.8e-09
+[5] ONNX1280 vs torch1280 noise_lowfreq                pre-topk |d| box 3.7e-04px score 8.0e-07 kpt 3.7e-04px vis 2.2e-06 | final(anchor-aligned) box 2.4e-04 score 8.0e-07 | ranks 300/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 300/300, score max|d| 1.0e-06
+[5] ONNX1280 vs torch1280 gradient_rgb                 pre-topk |d| box 6.1e-04px score 2.7e-07 kpt 8.1e-04px vis 1.2e-05 | final(anchor-aligned) box 2.4e-04 score 2.7e-07 | ranks 298/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 298/300, score max|d| 1.9e-07
+[5] ONNX1280 vs torch1280 gradient_radial_stripes      pre-topk |d| box 4.3e-04px score 1.4e-07 kpt 3.7e-04px vis 4.0e-06 | final(anchor-aligned) box 3.7e-04 score 9.4e-08 | ranks 298/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 300/300, score max|d| 6.5e-08
+[5] ONNX1280 vs torch1280 flat_gray114                 pre-topk |d| box 5.5e-04px score 2.1e-07 kpt 5.0e-04px vis 1.0e-05 | final(anchor-aligned) box 3.7e-04 score 2.1e-07 | ranks 270/300 common 300 maxS(non-common) 0.0e+00 | dets 0/0 agree=True
+    ONNX1280(exact-sigmoid) vs torch1280: ranks 286/300, score max|d| 1.9e-07
+[6] photo_upright_centercrop@640: 1 dets  top5=[0.79917, 0.17454, 9e-05, 7e-05, 7e-05]  [([330.25, 258.44, 374.41, 543.48], 0.79917)]
+[6] photo_rawsensor_centercrop@640: 0 dets  top5=[0.00359, 0.0034, 0.0025, 0.0017, 0.00161]  []
+[6] photo_upright_stretch_nocrop@640: 1 dets  top5=[0.91684, 0.00514, 0.00394, 0.00016, 8e-05]  [([331.23, 271.47, 373.71, 487.6], 0.91684)]
+[6] photo_upright_letterbox_nocrop@640: 1 dets  top5=[0.89217, 0.00696, 0.00012, 2e-05, 2e-05]  [([328.58, 275.91, 359.99, 485.79], 0.89217)]
+[6] photo_upright_centercrop@1280: 0 dets  top5=[0.04145, 0.02474, 0.00834, 0.0049, 0.00459]  []
+[6] photo_rawsensor_centercrop@1280: 0 dets  top5=[0.19706, 0.13101, 0.04973, 0.02866, 0.02433]  []
+[6] photo_upright_stretch_nocrop@1280: 1 dets  top5=[0.62597, 0.06892, 0.02712, 0.01867, 0.00919]  [([658.16, 544.84, 743.46, 969.31], 0.62597)]
+[6] photo_upright_letterbox_nocrop@1280: 1 dets  top5=[0.5446, 0.00262, 0.00194, 0.00157, 0.00115]  [([652.69, 542.43, 719.03, 968.03], 0.5446)]
+[7] scale sweep @640: zoom 0.35: s=0.0837 h=106.1px  zoom 0.5: s=0.8005 h=140.6px  zoom 0.7: s=0.8037 h=194.1px  zoom 1.0: s=0.7992 h=285.0px  zoom 1.4: s=0.5986 h=402.9px  zoom 2.0: s=0.0047 h=462.6px
+[7] scale sweep @1280: zoom 0.35: s=0.7001 h=195.9px  zoom 0.5: s=0.8983 h=284.3px  zoom 0.7: s=0.8109 h=399.9px  zoom 1.0: s=0.0415 h=484.6px  zoom 1.4: s=0.0014 h=171.5px  zoom 2.0: s=0.0275 h=540.6px
+done in 29.2s -> /Users/jerrylan/Unity/WaterBamboo/WaterBambooViewerQuest/Tools/ModelConversion/results/results.json

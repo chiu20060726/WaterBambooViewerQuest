@@ -1,0 +1,420 @@
+PREPROC scaler: channelScale=0.003921568859368563 redBias=0.0 greenBias=0.0 blueBias=0.0 grayBias=0.0
+imageType: 640 640 RGB sizeFlex: None
+  0 convolution            input.1                      in=['image'] out=['input.1'] out=16 kin=3 k=[3, 3] s=[2, 2] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 432) B=('float', 16) deconv=False
+  1 activation             input.3__silu_sigmoid__      in=['input.1'] out=['input.3__silu_sigmoid__'] sigmoid
+  2 multiply               input.3                      in=['input.1', 'input.3__silu_sigmoid__'] out=['input.3'] alpha=0.0
+  3 convolution            input.5                      in=['input.3'] out=['input.5'] out=32 kin=16 k=[3, 3] s=[2, 2] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 4608) B=('float', 32) deconv=False
+  4 activation             input.7__silu_sigmoid__      in=['input.5'] out=['input.7__silu_sigmoid__'] sigmoid
+  5 multiply               input.7                      in=['input.5', 'input.7__silu_sigmoid__'] out=['input.7'] alpha=0.0
+  6 convolution            input.9                      in=['input.7'] out=['input.9'] out=32 kin=32 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 1024) B=('float', 32) deconv=False
+  7 activation             83__silu_sigmoid__           in=['input.9'] out=['83__silu_sigmoid__'] sigmoid
+  8 multiply               83                           in=['input.9', '83__silu_sigmoid__'] out=['83'] alpha=0.0
+  9 splitND                85                           in=['83'] out=['85_0', '85_1'] axis=1 n=2 sizes=[]
+ 10 convolution            input.13                     in=['85_1'] out=['input.13'] out=8 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 1152) B=('float', 8) deconv=False
+ 11 activation             input.15__silu_sigmoid__     in=['input.13'] out=['input.15__silu_sigmoid__'] sigmoid
+ 12 multiply               input.15                     in=['input.13', 'input.15__silu_sigmoid__'] out=['input.15'] alpha=0.0
+ 13 convolution            input.17                     in=['input.15'] out=['input.17'] out=16 kin=8 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 1152) B=('float', 16) deconv=False
+ 14 activation             107__silu_sigmoid__          in=['input.17'] out=['107__silu_sigmoid__'] sigmoid
+ 15 multiply               107                          in=['input.17', '107__silu_sigmoid__'] out=['107'] alpha=0.0
+ 16 add                    108                          in=['85_1', '107'] out=['108'] alpha=0.0
+ 17 concat                 input.19                     in=['85_0', '85_1', '108'] out=['input.19'] seq=False
+ 18 convolution            input.21                     in=['input.19'] out=['input.21'] out=64 kin=48 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 3072) B=('float', 64) deconv=False
+ 19 activation             input.23__silu_sigmoid__     in=['input.21'] out=['input.23__silu_sigmoid__'] sigmoid
+ 20 multiply               input.23                     in=['input.21', 'input.23__silu_sigmoid__'] out=['input.23'] alpha=0.0
+ 21 convolution            input.25                     in=['input.23'] out=['input.25'] out=64 kin=64 k=[3, 3] s=[2, 2] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 36864) B=('float', 64) deconv=False
+ 22 activation             input.27__silu_sigmoid__     in=['input.25'] out=['input.27__silu_sigmoid__'] sigmoid
+ 23 multiply               input.27                     in=['input.25', 'input.27__silu_sigmoid__'] out=['input.27'] alpha=0.0
+ 24 convolution            input.29                     in=['input.27'] out=['input.29'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+ 25 activation             151__silu_sigmoid__          in=['input.29'] out=['151__silu_sigmoid__'] sigmoid
+ 26 multiply               151                          in=['input.29', '151__silu_sigmoid__'] out=['151'] alpha=0.0
+ 27 splitND                153                          in=['151'] out=['153_0', '153_1'] axis=1 n=2 sizes=[]
+ 28 convolution            input.33                     in=['153_1'] out=['input.33'] out=16 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 4608) B=('float', 16) deconv=False
+ 29 activation             input.35__silu_sigmoid__     in=['input.33'] out=['input.35__silu_sigmoid__'] sigmoid
+ 30 multiply               input.35                     in=['input.33', 'input.35__silu_sigmoid__'] out=['input.35'] alpha=0.0
+ 31 convolution            input.37                     in=['input.35'] out=['input.37'] out=32 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 4608) B=('float', 32) deconv=False
+ 32 activation             175__silu_sigmoid__          in=['input.37'] out=['175__silu_sigmoid__'] sigmoid
+ 33 multiply               175                          in=['input.37', '175__silu_sigmoid__'] out=['175'] alpha=0.0
+ 34 add                    176                          in=['153_1', '175'] out=['176'] alpha=0.0
+ 35 concat                 input.39                     in=['153_0', '153_1', '176'] out=['input.39'] seq=False
+ 36 convolution            input.41                     in=['input.39'] out=['input.41'] out=128 kin=96 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 12288) B=('float', 128) deconv=False
+ 37 activation             input.43__silu_sigmoid__     in=['input.41'] out=['input.43__silu_sigmoid__'] sigmoid
+ 38 multiply               input.43                     in=['input.41', 'input.43__silu_sigmoid__'] out=['input.43'] alpha=0.0
+ 39 convolution            input.45                     in=['input.43'] out=['input.45'] out=128 kin=128 k=[3, 3] s=[2, 2] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 147456) B=('float', 128) deconv=False
+ 40 activation             input.47__silu_sigmoid__     in=['input.45'] out=['input.47__silu_sigmoid__'] sigmoid
+ 41 multiply               input.47                     in=['input.45', 'input.47__silu_sigmoid__'] out=['input.47'] alpha=0.0
+ 42 convolution            input.49                     in=['input.47'] out=['input.49'] out=128 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 16384) B=('float', 128) deconv=False
+ 43 activation             219__silu_sigmoid__          in=['input.49'] out=['219__silu_sigmoid__'] sigmoid
+ 44 multiply               219                          in=['input.49', '219__silu_sigmoid__'] out=['219'] alpha=0.0
+ 45 splitND                221                          in=['219'] out=['221_0', '221_1'] axis=1 n=2 sizes=[]
+ 46 convolution            input.53                     in=['221_1'] out=['input.53'] out=32 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 2048) B=('float', 32) deconv=False
+ 47 activation             input.55__silu_sigmoid__     in=['input.53'] out=['input.55__silu_sigmoid__'] sigmoid
+ 48 multiply               input.55                     in=['input.53', 'input.55__silu_sigmoid__'] out=['input.55'] alpha=0.0
+ 49 convolution            input.57                     in=['input.55'] out=['input.57'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+ 50 activation             input.59__silu_sigmoid__     in=['input.57'] out=['input.59__silu_sigmoid__'] sigmoid
+ 51 multiply               input.59                     in=['input.57', 'input.59__silu_sigmoid__'] out=['input.59'] alpha=0.0
+ 52 convolution            input.61                     in=['input.59'] out=['input.61'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+ 53 activation             258__silu_sigmoid__          in=['input.61'] out=['258__silu_sigmoid__'] sigmoid
+ 54 multiply               258                          in=['input.61', '258__silu_sigmoid__'] out=['258'] alpha=0.0
+ 55 add                    input.63                     in=['input.55', '258'] out=['input.63'] alpha=0.0
+ 56 convolution            input.65                     in=['input.63'] out=['input.65'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+ 57 activation             input.67__silu_sigmoid__     in=['input.65'] out=['input.67__silu_sigmoid__'] sigmoid
+ 58 multiply               input.67                     in=['input.65', 'input.67__silu_sigmoid__'] out=['input.67'] alpha=0.0
+ 59 convolution            input.69                     in=['input.67'] out=['input.69'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+ 60 activation             279__silu_sigmoid__          in=['input.69'] out=['279__silu_sigmoid__'] sigmoid
+ 61 multiply               279                          in=['input.69', '279__silu_sigmoid__'] out=['279'] alpha=0.0
+ 62 add                    280                          in=['input.63', '279'] out=['280'] alpha=0.0
+ 63 convolution            input.71                     in=['221_1'] out=['input.71'] out=32 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 2048) B=('float', 32) deconv=False
+ 64 activation             289__silu_sigmoid__          in=['input.71'] out=['289__silu_sigmoid__'] sigmoid
+ 65 multiply               289                          in=['input.71', '289__silu_sigmoid__'] out=['289'] alpha=0.0
+ 66 concat                 input.73                     in=['280', '289'] out=['input.73'] seq=False
+ 67 convolution            input.75                     in=['input.73'] out=['input.75'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+ 68 activation             300__silu_sigmoid__          in=['input.75'] out=['300__silu_sigmoid__'] sigmoid
+ 69 multiply               300                          in=['input.75', '300__silu_sigmoid__'] out=['300'] alpha=0.0
+ 70 concat                 input.77                     in=['221_0', '221_1', '300'] out=['input.77'] seq=False
+ 71 convolution            input.79                     in=['input.77'] out=['input.79'] out=128 kin=192 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 24576) B=('float', 128) deconv=False
+ 72 activation             input.81__silu_sigmoid__     in=['input.79'] out=['input.81__silu_sigmoid__'] sigmoid
+ 73 multiply               input.81                     in=['input.79', 'input.81__silu_sigmoid__'] out=['input.81'] alpha=0.0
+ 74 convolution            input.83                     in=['input.81'] out=['input.83'] out=256 kin=128 k=[3, 3] s=[2, 2] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 294912) B=('float', 256) deconv=False
+ 75 activation             input.85__silu_sigmoid__     in=['input.83'] out=['input.85__silu_sigmoid__'] sigmoid
+ 76 multiply               input.85                     in=['input.83', 'input.85__silu_sigmoid__'] out=['input.85'] alpha=0.0
+ 77 convolution            input.87                     in=['input.85'] out=['input.87'] out=256 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 65536) B=('float', 256) deconv=False
+ 78 activation             343__silu_sigmoid__          in=['input.87'] out=['343__silu_sigmoid__'] sigmoid
+ 79 multiply               343                          in=['input.87', '343__silu_sigmoid__'] out=['343'] alpha=0.0
+ 80 splitND                345                          in=['343'] out=['345_0', '345_1'] axis=1 n=2 sizes=[]
+ 81 convolution            input.91                     in=['345_1'] out=['input.91'] out=64 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 8192) B=('float', 64) deconv=False
+ 82 activation             input.93__silu_sigmoid__     in=['input.91'] out=['input.93__silu_sigmoid__'] sigmoid
+ 83 multiply               input.93                     in=['input.91', 'input.93__silu_sigmoid__'] out=['input.93'] alpha=0.0
+ 84 convolution            input.95                     in=['input.93'] out=['input.95'] out=64 kin=64 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 36864) B=('float', 64) deconv=False
+ 85 activation             input.97__silu_sigmoid__     in=['input.95'] out=['input.97__silu_sigmoid__'] sigmoid
+ 86 multiply               input.97                     in=['input.95', 'input.97__silu_sigmoid__'] out=['input.97'] alpha=0.0
+ 87 convolution            input.99                     in=['input.97'] out=['input.99'] out=64 kin=64 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 36864) B=('float', 64) deconv=False
+ 88 activation             382__silu_sigmoid__          in=['input.99'] out=['382__silu_sigmoid__'] sigmoid
+ 89 multiply               382                          in=['input.99', '382__silu_sigmoid__'] out=['382'] alpha=0.0
+ 90 add                    input.101                    in=['input.93', '382'] out=['input.101'] alpha=0.0
+ 91 convolution            input.103                    in=['input.101'] out=['input.103'] out=64 kin=64 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 36864) B=('float', 64) deconv=False
+ 92 activation             input.105__silu_sigmoid__    in=['input.103'] out=['input.105__silu_sigmoid__'] sigmoid
+ 93 multiply               input.105                    in=['input.103', 'input.105__silu_sigmoid__'] out=['input.105'] alpha=0.0
+ 94 convolution            input.107                    in=['input.105'] out=['input.107'] out=64 kin=64 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 36864) B=('float', 64) deconv=False
+ 95 activation             403__silu_sigmoid__          in=['input.107'] out=['403__silu_sigmoid__'] sigmoid
+ 96 multiply               403                          in=['input.107', '403__silu_sigmoid__'] out=['403'] alpha=0.0
+ 97 add                    404                          in=['input.101', '403'] out=['404'] alpha=0.0
+ 98 convolution            input.109                    in=['345_1'] out=['input.109'] out=64 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 8192) B=('float', 64) deconv=False
+ 99 activation             413__silu_sigmoid__          in=['input.109'] out=['413__silu_sigmoid__'] sigmoid
+100 multiply               413                          in=['input.109', '413__silu_sigmoid__'] out=['413'] alpha=0.0
+101 concat                 input.111                    in=['404', '413'] out=['input.111'] seq=False
+102 convolution            input.113                    in=['input.111'] out=['input.113'] out=128 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 16384) B=('float', 128) deconv=False
+103 activation             424__silu_sigmoid__          in=['input.113'] out=['424__silu_sigmoid__'] sigmoid
+104 multiply               424                          in=['input.113', '424__silu_sigmoid__'] out=['424'] alpha=0.0
+105 concat                 input.115                    in=['345_0', '345_1', '424'] out=['input.115'] seq=False
+106 convolution            input.117                    in=['input.115'] out=['input.117'] out=256 kin=384 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 98304) B=('float', 256) deconv=False
+107 activation             input.119__silu_sigmoid__    in=['input.117'] out=['input.119__silu_sigmoid__'] sigmoid
+108 multiply               input.119                    in=['input.117', 'input.119__silu_sigmoid__'] out=['input.119'] alpha=0.0
+109 convolution            input.121                    in=['input.119'] out=['input.121'] out=128 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 32768) B=('float', 128) deconv=False
+110 pooling                input.123                    in=['input.121'] out=['input.123'] type=0 k=[5, 5] s=[1, 1] pad=valid global=False[(2, 2), (2, 2)]
+111 pooling                input.125                    in=['input.123'] out=['input.125'] type=0 k=[5, 5] s=[1, 1] pad=valid global=False[(2, 2), (2, 2)]
+112 pooling                466                          in=['input.125'] out=['466'] type=0 k=[5, 5] s=[1, 1] pad=valid global=False[(2, 2), (2, 2)]
+113 concat                 input.127                    in=['input.121', 'input.123', 'input.125', '466'] out=['input.127'] seq=False
+114 convolution            input.129                    in=['input.127'] out=['input.129'] out=256 kin=512 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 131072) B=('float', 256) deconv=False
+115 activation             y.1__silu_sigmoid__          in=['input.129'] out=['y.1__silu_sigmoid__'] sigmoid
+116 multiply               y.1                          in=['input.129', 'y.1__silu_sigmoid__'] out=['y.1'] alpha=0.0
+117 add                    input.131                    in=['y.1', 'input.119'] out=['input.131'] alpha=0.0
+118 convolution            input.133                    in=['input.131'] out=['input.133'] out=256 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 65536) B=('float', 256) deconv=False
+119 activation             502__silu_sigmoid__          in=['input.133'] out=['502__silu_sigmoid__'] sigmoid
+120 multiply               502                          in=['input.133', '502__silu_sigmoid__'] out=['502'] alpha=0.0
+121 splitND                504                          in=['502'] out=['504_0', '504_1'] axis=1 n=2 sizes=[]
+122 convolution            qkv.1                        in=['504_1'] out=['qkv.1'] out=256 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 32768) B=('float', 256) deconv=False
+123 reshapeStatic          530                          in=['qkv.1'] out=['530'] target=[1, 2, 128, 400]
+124 splitND                532                          in=['530'] out=['532_0', '532_1', '532_2'] axis=2 n=3 sizes=[32, 32, 64]
+125 batchedMatmul          537                          in=['532_0', '532_1'] out=['537'] tA=True tB=False W=0x0 bias=False
+126 multiply               attn.1                       in=['537'] out=['attn.1'] alpha=0.1767766922712326
+127 softmaxND              attn.3                       in=['attn.1'] out=['attn.3'] axis=-1
+128 batchedMatmul          542                          in=['532_2', 'attn.3'] out=['542'] tA=False tB=True W=0x0 bias=False
+129 reshapeStatic          544                          in=['542'] out=['544'] target=[1, 128, 20, 20]
+130 reshapeStatic          input.135                    in=['532_2'] out=['input.135'] target=[1, 128, 20, 20]
+131 convolution            554                          in=['input.135'] out=['554'] out=128 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=128 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 1152) B=('float', 128) deconv=False
+132 add                    input.137                    in=['544', '554'] out=['input.137'] alpha=0.0
+133 convolution            563                          in=['input.137'] out=['563'] out=128 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 16384) B=('float', 128) deconv=False
+134 add                    input.139                    in=['504_1', '563'] out=['input.139'] alpha=0.0
+135 convolution            input.141                    in=['input.139'] out=['input.141'] out=256 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 32768) B=('float', 256) deconv=False
+136 activation             input.143__silu_sigmoid__    in=['input.141'] out=['input.143__silu_sigmoid__'] sigmoid
+137 multiply               input.143                    in=['input.141', 'input.143__silu_sigmoid__'] out=['input.143'] alpha=0.0
+138 convolution            583                          in=['input.143'] out=['583'] out=128 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 32768) B=('float', 128) deconv=False
+139 add                    b                            in=['input.139', '583'] out=['b'] alpha=0.0
+140 concat                 input.145                    in=['504_0', 'b'] out=['input.145'] seq=False
+141 convolution            input.147                    in=['input.145'] out=['input.147'] out=256 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 65536) B=('float', 256) deconv=False
+142 activation             input.149__silu_sigmoid__    in=['input.147'] out=['input.149__silu_sigmoid__'] sigmoid
+143 multiply               input.149                    in=['input.147', 'input.149__silu_sigmoid__'] out=['input.149'] alpha=0.0
+144 upsample               599                          in=['input.149'] out=['599'] scale=[2, 2] frac=[] mode=0 align=0
+145 concat                 input.151                    in=['599', 'input.81'] out=['input.151'] seq=False
+146 convolution            input.153                    in=['input.151'] out=['input.153'] out=128 kin=384 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 49152) B=('float', 128) deconv=False
+147 activation             620__silu_sigmoid__          in=['input.153'] out=['620__silu_sigmoid__'] sigmoid
+148 multiply               620                          in=['input.153', '620__silu_sigmoid__'] out=['620'] alpha=0.0
+149 splitND                622                          in=['620'] out=['622_0', '622_1'] axis=1 n=2 sizes=[]
+150 convolution            input.157                    in=['622_1'] out=['input.157'] out=32 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 2048) B=('float', 32) deconv=False
+151 activation             input.159__silu_sigmoid__    in=['input.157'] out=['input.159__silu_sigmoid__'] sigmoid
+152 multiply               input.159                    in=['input.157', 'input.159__silu_sigmoid__'] out=['input.159'] alpha=0.0
+153 convolution            input.161                    in=['input.159'] out=['input.161'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+154 activation             input.163__silu_sigmoid__    in=['input.161'] out=['input.163__silu_sigmoid__'] sigmoid
+155 multiply               input.163                    in=['input.161', 'input.163__silu_sigmoid__'] out=['input.163'] alpha=0.0
+156 convolution            input.165                    in=['input.163'] out=['input.165'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+157 activation             659__silu_sigmoid__          in=['input.165'] out=['659__silu_sigmoid__'] sigmoid
+158 multiply               659                          in=['input.165', '659__silu_sigmoid__'] out=['659'] alpha=0.0
+159 add                    input.167                    in=['input.159', '659'] out=['input.167'] alpha=0.0
+160 convolution            input.169                    in=['input.167'] out=['input.169'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+161 activation             input.171__silu_sigmoid__    in=['input.169'] out=['input.171__silu_sigmoid__'] sigmoid
+162 multiply               input.171                    in=['input.169', 'input.171__silu_sigmoid__'] out=['input.171'] alpha=0.0
+163 convolution            input.173                    in=['input.171'] out=['input.173'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+164 activation             680__silu_sigmoid__          in=['input.173'] out=['680__silu_sigmoid__'] sigmoid
+165 multiply               680                          in=['input.173', '680__silu_sigmoid__'] out=['680'] alpha=0.0
+166 add                    681                          in=['input.167', '680'] out=['681'] alpha=0.0
+167 convolution            input.175                    in=['622_1'] out=['input.175'] out=32 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 2048) B=('float', 32) deconv=False
+168 activation             690__silu_sigmoid__          in=['input.175'] out=['690__silu_sigmoid__'] sigmoid
+169 multiply               690                          in=['input.175', '690__silu_sigmoid__'] out=['690'] alpha=0.0
+170 concat                 input.177                    in=['681', '690'] out=['input.177'] seq=False
+171 convolution            input.179                    in=['input.177'] out=['input.179'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+172 activation             701__silu_sigmoid__          in=['input.179'] out=['701__silu_sigmoid__'] sigmoid
+173 multiply               701                          in=['input.179', '701__silu_sigmoid__'] out=['701'] alpha=0.0
+174 concat                 input.181                    in=['622_0', '622_1', '701'] out=['input.181'] seq=False
+175 convolution            input.183                    in=['input.181'] out=['input.183'] out=128 kin=192 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 24576) B=('float', 128) deconv=False
+176 activation             input.185__silu_sigmoid__    in=['input.183'] out=['input.185__silu_sigmoid__'] sigmoid
+177 multiply               input.185                    in=['input.183', 'input.185__silu_sigmoid__'] out=['input.185'] alpha=0.0
+178 upsample               716                          in=['input.185'] out=['716'] scale=[2, 2] frac=[] mode=0 align=0
+179 concat                 input.187                    in=['716', 'input.43'] out=['input.187'] seq=False
+180 convolution            input.189                    in=['input.187'] out=['input.189'] out=64 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 16384) B=('float', 64) deconv=False
+181 activation             737__silu_sigmoid__          in=['input.189'] out=['737__silu_sigmoid__'] sigmoid
+182 multiply               737                          in=['input.189', '737__silu_sigmoid__'] out=['737'] alpha=0.0
+183 splitND                739                          in=['737'] out=['739_0', '739_1'] axis=1 n=2 sizes=[]
+184 convolution            input.193                    in=['739_1'] out=['input.193'] out=16 kin=32 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 512) B=('float', 16) deconv=False
+185 activation             input.195__silu_sigmoid__    in=['input.193'] out=['input.195__silu_sigmoid__'] sigmoid
+186 multiply               input.195                    in=['input.193', 'input.195__silu_sigmoid__'] out=['input.195'] alpha=0.0
+187 convolution            input.197                    in=['input.195'] out=['input.197'] out=16 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 16) deconv=False
+188 activation             input.199__silu_sigmoid__    in=['input.197'] out=['input.199__silu_sigmoid__'] sigmoid
+189 multiply               input.199                    in=['input.197', 'input.199__silu_sigmoid__'] out=['input.199'] alpha=0.0
+190 convolution            input.201                    in=['input.199'] out=['input.201'] out=16 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 16) deconv=False
+191 activation             776__silu_sigmoid__          in=['input.201'] out=['776__silu_sigmoid__'] sigmoid
+192 multiply               776                          in=['input.201', '776__silu_sigmoid__'] out=['776'] alpha=0.0
+193 add                    input.203                    in=['input.195', '776'] out=['input.203'] alpha=0.0
+194 convolution            input.205                    in=['input.203'] out=['input.205'] out=16 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 16) deconv=False
+195 activation             input.207__silu_sigmoid__    in=['input.205'] out=['input.207__silu_sigmoid__'] sigmoid
+196 multiply               input.207                    in=['input.205', 'input.207__silu_sigmoid__'] out=['input.207'] alpha=0.0
+197 convolution            input.209                    in=['input.207'] out=['input.209'] out=16 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 16) deconv=False
+198 activation             797__silu_sigmoid__          in=['input.209'] out=['797__silu_sigmoid__'] sigmoid
+199 multiply               797                          in=['input.209', '797__silu_sigmoid__'] out=['797'] alpha=0.0
+200 add                    798                          in=['input.203', '797'] out=['798'] alpha=0.0
+201 convolution            input.211                    in=['739_1'] out=['input.211'] out=16 kin=32 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 512) B=('float', 16) deconv=False
+202 activation             807__silu_sigmoid__          in=['input.211'] out=['807__silu_sigmoid__'] sigmoid
+203 multiply               807                          in=['input.211', '807__silu_sigmoid__'] out=['807'] alpha=0.0
+204 concat                 input.213                    in=['798', '807'] out=['input.213'] seq=False
+205 convolution            input.215                    in=['input.213'] out=['input.215'] out=32 kin=32 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 1024) B=('float', 32) deconv=False
+206 activation             818__silu_sigmoid__          in=['input.215'] out=['818__silu_sigmoid__'] sigmoid
+207 multiply               818                          in=['input.215', '818__silu_sigmoid__'] out=['818'] alpha=0.0
+208 concat                 input.217                    in=['739_0', '739_1', '818'] out=['input.217'] seq=False
+209 convolution            input.219                    in=['input.217'] out=['input.219'] out=64 kin=96 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 6144) B=('float', 64) deconv=False
+210 activation             input.221__silu_sigmoid__    in=['input.219'] out=['input.221__silu_sigmoid__'] sigmoid
+211 multiply               input.221                    in=['input.219', 'input.221__silu_sigmoid__'] out=['input.221'] alpha=0.0
+212 convolution            input.223                    in=['input.221'] out=['input.223'] out=64 kin=64 k=[3, 3] s=[2, 2] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 36864) B=('float', 64) deconv=False
+213 activation             843__silu_sigmoid__          in=['input.223'] out=['843__silu_sigmoid__'] sigmoid
+214 multiply               843                          in=['input.223', '843__silu_sigmoid__'] out=['843'] alpha=0.0
+215 concat                 input.225                    in=['843', 'input.185'] out=['input.225'] seq=False
+216 convolution            input.227                    in=['input.225'] out=['input.227'] out=128 kin=192 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 24576) B=('float', 128) deconv=False
+217 activation             864__silu_sigmoid__          in=['input.227'] out=['864__silu_sigmoid__'] sigmoid
+218 multiply               864                          in=['input.227', '864__silu_sigmoid__'] out=['864'] alpha=0.0
+219 splitND                866                          in=['864'] out=['866_0', '866_1'] axis=1 n=2 sizes=[]
+220 convolution            input.231                    in=['866_1'] out=['input.231'] out=32 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 2048) B=('float', 32) deconv=False
+221 activation             input.233__silu_sigmoid__    in=['input.231'] out=['input.233__silu_sigmoid__'] sigmoid
+222 multiply               input.233                    in=['input.231', 'input.233__silu_sigmoid__'] out=['input.233'] alpha=0.0
+223 convolution            input.235                    in=['input.233'] out=['input.235'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+224 activation             input.237__silu_sigmoid__    in=['input.235'] out=['input.237__silu_sigmoid__'] sigmoid
+225 multiply               input.237                    in=['input.235', 'input.237__silu_sigmoid__'] out=['input.237'] alpha=0.0
+226 convolution            input.239                    in=['input.237'] out=['input.239'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+227 activation             903__silu_sigmoid__          in=['input.239'] out=['903__silu_sigmoid__'] sigmoid
+228 multiply               903                          in=['input.239', '903__silu_sigmoid__'] out=['903'] alpha=0.0
+229 add                    input.241                    in=['input.233', '903'] out=['input.241'] alpha=0.0
+230 convolution            input.243                    in=['input.241'] out=['input.243'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+231 activation             input.245__silu_sigmoid__    in=['input.243'] out=['input.245__silu_sigmoid__'] sigmoid
+232 multiply               input.245                    in=['input.243', 'input.245__silu_sigmoid__'] out=['input.245'] alpha=0.0
+233 convolution            input.247                    in=['input.245'] out=['input.247'] out=32 kin=32 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 32) deconv=False
+234 activation             924__silu_sigmoid__          in=['input.247'] out=['924__silu_sigmoid__'] sigmoid
+235 multiply               924                          in=['input.247', '924__silu_sigmoid__'] out=['924'] alpha=0.0
+236 add                    925                          in=['input.241', '924'] out=['925'] alpha=0.0
+237 convolution            input.249                    in=['866_1'] out=['input.249'] out=32 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 2048) B=('float', 32) deconv=False
+238 activation             934__silu_sigmoid__          in=['input.249'] out=['934__silu_sigmoid__'] sigmoid
+239 multiply               934                          in=['input.249', '934__silu_sigmoid__'] out=['934'] alpha=0.0
+240 concat                 input.251                    in=['925', '934'] out=['input.251'] seq=False
+241 convolution            input.253                    in=['input.251'] out=['input.253'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+242 activation             945__silu_sigmoid__          in=['input.253'] out=['945__silu_sigmoid__'] sigmoid
+243 multiply               945                          in=['input.253', '945__silu_sigmoid__'] out=['945'] alpha=0.0
+244 concat                 input.255                    in=['866_0', '866_1', '945'] out=['input.255'] seq=False
+245 convolution            input.257                    in=['input.255'] out=['input.257'] out=128 kin=192 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 24576) B=('float', 128) deconv=False
+246 activation             input.259__silu_sigmoid__    in=['input.257'] out=['input.259__silu_sigmoid__'] sigmoid
+247 multiply               input.259                    in=['input.257', 'input.259__silu_sigmoid__'] out=['input.259'] alpha=0.0
+248 convolution            input.261                    in=['input.259'] out=['input.261'] out=128 kin=128 k=[3, 3] s=[2, 2] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 147456) B=('float', 128) deconv=False
+249 activation             970__silu_sigmoid__          in=['input.261'] out=['970__silu_sigmoid__'] sigmoid
+250 multiply               970                          in=['input.261', '970__silu_sigmoid__'] out=['970'] alpha=0.0
+251 concat                 input.263                    in=['970', 'input.149'] out=['input.263'] seq=False
+252 convolution            input.265                    in=['input.263'] out=['input.265'] out=256 kin=384 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 98304) B=('float', 256) deconv=False
+253 activation             998__silu_sigmoid__          in=['input.265'] out=['998__silu_sigmoid__'] sigmoid
+254 multiply               998                          in=['input.265', '998__silu_sigmoid__'] out=['998'] alpha=0.0
+255 splitND                1000                         in=['998'] out=['1000_0', '1000_1'] axis=1 n=2 sizes=[]
+256 convolution            input.269                    in=['1000_1'] out=['input.269'] out=64 kin=128 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 73728) B=('float', 64) deconv=False
+257 activation             input.271__silu_sigmoid__    in=['input.269'] out=['input.271__silu_sigmoid__'] sigmoid
+258 multiply               input.271                    in=['input.269', 'input.271__silu_sigmoid__'] out=['input.271'] alpha=0.0
+259 convolution            input.273                    in=['input.271'] out=['input.273'] out=128 kin=64 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 73728) B=('float', 128) deconv=False
+260 activation             1024__silu_sigmoid__         in=['input.273'] out=['1024__silu_sigmoid__'] sigmoid
+261 multiply               1024                         in=['input.273', '1024__silu_sigmoid__'] out=['1024'] alpha=0.0
+262 add                    x                            in=['1000_1', '1024'] out=['x'] alpha=0.0
+263 convolution            qkv.3                        in=['x'] out=['qkv.3'] out=256 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 32768) B=('float', 256) deconv=False
+264 reshapeStatic          1048                         in=['qkv.3'] out=['1048'] target=[1, 2, 128, 400]
+265 splitND                1050                         in=['1048'] out=['1050_0', '1050_1', '1050_2'] axis=2 n=3 sizes=[32, 32, 64]
+266 batchedMatmul          1055                         in=['1050_0', '1050_1'] out=['1055'] tA=True tB=False W=0x0 bias=False
+267 multiply               attn.5                       in=['1055'] out=['attn.5'] alpha=0.1767766922712326
+268 softmaxND              attn.7                       in=['attn.5'] out=['attn.7'] axis=-1
+269 batchedMatmul          1060                         in=['1050_2', 'attn.7'] out=['1060'] tA=False tB=True W=0x0 bias=False
+270 reshapeStatic          1062                         in=['1060'] out=['1062'] target=[1, 128, 20, 20]
+271 reshapeStatic          input.275                    in=['1050_2'] out=['input.275'] target=[1, 128, 20, 20]
+272 convolution            1072                         in=['input.275'] out=['1072'] out=128 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=128 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 1152) B=('float', 128) deconv=False
+273 add                    input.277                    in=['1062', '1072'] out=['input.277'] alpha=0.0
+274 convolution            1081                         in=['input.277'] out=['1081'] out=128 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 16384) B=('float', 128) deconv=False
+275 add                    input.279                    in=['x', '1081'] out=['input.279'] alpha=0.0
+276 convolution            input.281                    in=['input.279'] out=['input.281'] out=256 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 32768) B=('float', 256) deconv=False
+277 activation             input.283__silu_sigmoid__    in=['input.281'] out=['input.283__silu_sigmoid__'] sigmoid
+278 multiply               input.283                    in=['input.281', 'input.283__silu_sigmoid__'] out=['input.283'] alpha=0.0
+279 convolution            1101                         in=['input.283'] out=['1101'] out=128 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 32768) B=('float', 128) deconv=False
+280 add                    1102                         in=['input.279', '1101'] out=['1102'] alpha=0.0
+281 concat                 input.285                    in=['1000_0', '1000_1', '1102'] out=['input.285'] seq=False
+282 convolution            input.287                    in=['input.285'] out=['input.287'] out=256 kin=384 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 98304) B=('float', 256) deconv=False
+283 activation             xi__silu_sigmoid__           in=['input.287'] out=['xi__silu_sigmoid__'] sigmoid
+284 multiply               xi                           in=['input.287', 'xi__silu_sigmoid__'] out=['xi'] alpha=0.0
+285 convolution            input.291                    in=['input.221'] out=['input.291'] out=16 kin=64 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 9216) B=('float', 16) deconv=False
+286 activation             input.293__silu_sigmoid__    in=['input.291'] out=['input.293__silu_sigmoid__'] sigmoid
+287 multiply               input.293                    in=['input.291', 'input.293__silu_sigmoid__'] out=['input.293'] alpha=0.0
+288 convolution            input.295                    in=['input.293'] out=['input.295'] out=16 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 16) deconv=False
+289 activation             input.297__silu_sigmoid__    in=['input.295'] out=['input.297__silu_sigmoid__'] sigmoid
+290 multiply               input.297                    in=['input.295', 'input.297__silu_sigmoid__'] out=['input.297'] alpha=0.0
+291 convolution            1188                         in=['input.297'] out=['1188'] out=4 kin=16 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 64) B=('float', 4) deconv=False
+292 reshapeStatic          1190                         in=['1188'] out=['1190'] target=[1, 4, -1]
+293 convolution            input.301                    in=['input.259'] out=['input.301'] out=16 kin=128 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 18432) B=('float', 16) deconv=False
+294 activation             input.303__silu_sigmoid__    in=['input.301'] out=['input.303__silu_sigmoid__'] sigmoid
+295 multiply               input.303                    in=['input.301', 'input.303__silu_sigmoid__'] out=['input.303'] alpha=0.0
+296 convolution            input.305                    in=['input.303'] out=['input.305'] out=16 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 16) deconv=False
+297 activation             input.307__silu_sigmoid__    in=['input.305'] out=['input.307__silu_sigmoid__'] sigmoid
+298 multiply               input.307                    in=['input.305', 'input.307__silu_sigmoid__'] out=['input.307'] alpha=0.0
+299 convolution            1218                         in=['input.307'] out=['1218'] out=4 kin=16 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 64) B=('float', 4) deconv=False
+300 reshapeStatic          1220                         in=['1218'] out=['1220'] target=[1, 4, -1]
+301 convolution            input.311                    in=['xi'] out=['input.311'] out=16 kin=256 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 36864) B=('float', 16) deconv=False
+302 activation             input.313__silu_sigmoid__    in=['input.311'] out=['input.313__silu_sigmoid__'] sigmoid
+303 multiply               input.313                    in=['input.311', 'input.313__silu_sigmoid__'] out=['input.313'] alpha=0.0
+304 convolution            input.315                    in=['input.313'] out=['input.315'] out=16 kin=16 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 16) deconv=False
+305 activation             input.317__silu_sigmoid__    in=['input.315'] out=['input.317__silu_sigmoid__'] sigmoid
+306 multiply               input.317                    in=['input.315', 'input.317__silu_sigmoid__'] out=['input.317'] alpha=0.0
+307 convolution            1248                         in=['input.317'] out=['1248'] out=4 kin=16 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 64) B=('float', 4) deconv=False
+308 reshapeStatic          1250                         in=['1248'] out=['1250'] target=[1, 4, -1]
+309 concatND               distance                     in=['1190', '1220', '1250'] out=['distance'] axis=-1 interleave=False
+310 convolution            input.319                    in=['input.221'] out=['input.319'] out=64 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=64 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 576) B=('float', 64) deconv=False
+311 activation             input.321__silu_sigmoid__    in=['input.319'] out=['input.321__silu_sigmoid__'] sigmoid
+312 multiply               input.321                    in=['input.319', 'input.321__silu_sigmoid__'] out=['input.321'] alpha=0.0
+313 convolution            input.323                    in=['input.321'] out=['input.323'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+314 activation             input.325__silu_sigmoid__    in=['input.323'] out=['input.325__silu_sigmoid__'] sigmoid
+315 multiply               input.325                    in=['input.323', 'input.325__silu_sigmoid__'] out=['input.325'] alpha=0.0
+316 convolution            input.327                    in=['input.325'] out=['input.327'] out=64 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=64 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 576) B=('float', 64) deconv=False
+317 activation             input.329__silu_sigmoid__    in=['input.327'] out=['input.329__silu_sigmoid__'] sigmoid
+318 multiply               input.329                    in=['input.327', 'input.329__silu_sigmoid__'] out=['input.329'] alpha=0.0
+319 convolution            input.331                    in=['input.329'] out=['input.331'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+320 activation             input.333__silu_sigmoid__    in=['input.331'] out=['input.333__silu_sigmoid__'] sigmoid
+321 multiply               input.333                    in=['input.331', 'input.333__silu_sigmoid__'] out=['input.333'] alpha=0.0
+322 convolution            1302                         in=['input.333'] out=['1302'] out=1 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 64) B=('float', 1) deconv=False
+323 reshapeStatic          1304                         in=['1302'] out=['1304'] target=[1, 1, -1]
+324 convolution            input.335                    in=['input.259'] out=['input.335'] out=128 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=128 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 1152) B=('float', 128) deconv=False
+325 activation             input.337__silu_sigmoid__    in=['input.335'] out=['input.337__silu_sigmoid__'] sigmoid
+326 multiply               input.337                    in=['input.335', 'input.337__silu_sigmoid__'] out=['input.337'] alpha=0.0
+327 convolution            input.339                    in=['input.337'] out=['input.339'] out=64 kin=128 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 8192) B=('float', 64) deconv=False
+328 activation             input.341__silu_sigmoid__    in=['input.339'] out=['input.341__silu_sigmoid__'] sigmoid
+329 multiply               input.341                    in=['input.339', 'input.341__silu_sigmoid__'] out=['input.341'] alpha=0.0
+330 convolution            input.343                    in=['input.341'] out=['input.343'] out=64 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=64 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 576) B=('float', 64) deconv=False
+331 activation             input.345__silu_sigmoid__    in=['input.343'] out=['input.345__silu_sigmoid__'] sigmoid
+332 multiply               input.345                    in=['input.343', 'input.345__silu_sigmoid__'] out=['input.345'] alpha=0.0
+333 convolution            input.347                    in=['input.345'] out=['input.347'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+334 activation             input.349__silu_sigmoid__    in=['input.347'] out=['input.349__silu_sigmoid__'] sigmoid
+335 multiply               input.349                    in=['input.347', 'input.349__silu_sigmoid__'] out=['input.349'] alpha=0.0
+336 convolution            1354                         in=['input.349'] out=['1354'] out=1 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 64) B=('float', 1) deconv=False
+337 reshapeStatic          1356                         in=['1354'] out=['1356'] target=[1, 1, -1]
+338 convolution            input.351                    in=['xi'] out=['input.351'] out=256 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=256 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 2304) B=('float', 256) deconv=False
+339 activation             input.353__silu_sigmoid__    in=['input.351'] out=['input.353__silu_sigmoid__'] sigmoid
+340 multiply               input.353                    in=['input.351', 'input.353__silu_sigmoid__'] out=['input.353'] alpha=0.0
+341 convolution            input.355                    in=['input.353'] out=['input.355'] out=64 kin=256 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 16384) B=('float', 64) deconv=False
+342 activation             input.357__silu_sigmoid__    in=['input.355'] out=['input.357__silu_sigmoid__'] sigmoid
+343 multiply               input.357                    in=['input.355', 'input.357__silu_sigmoid__'] out=['input.357'] alpha=0.0
+344 convolution            input.359                    in=['input.357'] out=['input.359'] out=64 kin=1 k=[3, 3] s=[1, 1] d=[1, 1] g=64 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 576) B=('float', 64) deconv=False
+345 activation             input.361__silu_sigmoid__    in=['input.359'] out=['input.361__silu_sigmoid__'] sigmoid
+346 multiply               input.361                    in=['input.359', 'input.361__silu_sigmoid__'] out=['input.361'] alpha=0.0
+347 convolution            input.363                    in=['input.361'] out=['input.363'] out=64 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 4096) B=('float', 64) deconv=False
+348 activation             input.365__silu_sigmoid__    in=['input.363'] out=['input.365__silu_sigmoid__'] sigmoid
+349 multiply               input.365                    in=['input.363', 'input.365__silu_sigmoid__'] out=['input.365'] alpha=0.0
+350 convolution            1406                         in=['input.365'] out=['1406'] out=1 kin=64 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 64) B=('float', 1) deconv=False
+351 reshapeStatic          1408                         in=['1406'] out=['1408'] target=[1, 1, -1]
+352 concatND               1410                         in=['1304', '1356', '1408'] out=['1410'] axis=-1 interleave=False
+353 convolution            input.367                    in=['input.221'] out=['input.367'] out=20 kin=64 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 11520) B=('float', 20) deconv=False
+354 activation             input.369__silu_sigmoid__    in=['input.367'] out=['input.369__silu_sigmoid__'] sigmoid
+355 multiply               input.369                    in=['input.367', 'input.369__silu_sigmoid__'] out=['input.369'] alpha=0.0
+356 convolution            input.371                    in=['input.369'] out=['input.371'] out=20 kin=20 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 3600) B=('float', 20) deconv=False
+357 activation             input.385__silu_sigmoid__    in=['input.371'] out=['input.385__silu_sigmoid__'] sigmoid
+358 multiply               input.385                    in=['input.371', 'input.385__silu_sigmoid__'] out=['input.385'] alpha=0.0
+359 convolution            input.373                    in=['input.259'] out=['input.373'] out=20 kin=128 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 23040) B=('float', 20) deconv=False
+360 activation             input.375__silu_sigmoid__    in=['input.373'] out=['input.375__silu_sigmoid__'] sigmoid
+361 multiply               input.375                    in=['input.373', 'input.375__silu_sigmoid__'] out=['input.375'] alpha=0.0
+362 convolution            input.377                    in=['input.375'] out=['input.377'] out=20 kin=20 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 3600) B=('float', 20) deconv=False
+363 activation             input.387__silu_sigmoid__    in=['input.377'] out=['input.387__silu_sigmoid__'] sigmoid
+364 multiply               input.387                    in=['input.377', 'input.387__silu_sigmoid__'] out=['input.387'] alpha=0.0
+365 convolution            input.379                    in=['xi'] out=['input.379'] out=20 kin=256 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 46080) B=('float', 20) deconv=False
+366 activation             input.381__silu_sigmoid__    in=['input.379'] out=['input.381__silu_sigmoid__'] sigmoid
+367 multiply               input.381                    in=['input.379', 'input.381__silu_sigmoid__'] out=['input.381'] alpha=0.0
+368 convolution            input.383                    in=['input.381'] out=['input.383'] out=20 kin=20 k=[3, 3] s=[1, 1] d=[1, 1] g=1 pad=valid[(1, 1), (1, 1)] bias=True W=('float', 3600) B=('float', 20) deconv=False
+369 activation             input__silu_sigmoid__        in=['input.383'] out=['input__silu_sigmoid__'] sigmoid
+370 multiply               input                        in=['input.383', 'input__silu_sigmoid__'] out=['input'] alpha=0.0
+371 convolution            1478                         in=['input.385'] out=['1478'] out=12 kin=20 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 240) B=('float', 12) deconv=False
+372 reshapeStatic          1480                         in=['1478'] out=['1480'] target=[1, 12, -1]
+373 convolution            1487                         in=['input.387'] out=['1487'] out=12 kin=20 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 240) B=('float', 12) deconv=False
+374 reshapeStatic          1489                         in=['1487'] out=['1489'] target=[1, 12, -1]
+375 convolution            1496                         in=['input'] out=['1496'] out=12 kin=20 k=[1, 1] s=[1, 1] d=[1, 1] g=1 pad=valid[(0, 0), (0, 0)] bias=True W=('float', 240) B=('float', 12) deconv=False
+376 reshapeStatic          1498                         in=['1496'] out=['1498'] target=[1, 12, -1]
+377 concatND               kpts.1                       in=['1480', '1489', '1498'] out=['kpts.1'] axis=2 interleave=False
+378 splitND                1502                         in=['distance'] out=['1502_0', '1502_1'] axis=1 n=2 sizes=[]
+379 loadConstantND         anchor_points                in=[] out=['anchor_points'] shape=[1, 2, 8400] data=('float', 16800)
+380 activation             _neg_y_x1y1                  in=['1502_0'] out=['_neg_y_x1y1'] linear
+381 add                    x1y1                         in=['_neg_y_x1y1', 'anchor_points'] out=['x1y1'] alpha=0.0
+382 add                    x2y2                         in=['anchor_points', '1502_1'] out=['x2y2'] alpha=0.0
+383 concatND               1507                         in=['x1y1', 'x2y2'] out=['1507'] axis=1 interleave=False
+384 loadConstantND         1120                         in=[] out=['1120'] shape=[1, 8400] data=('float', 8400)
+385 multiplyBroadcastable  dbox                         in=['1507', '1120'] out=['dbox'] 
+386 activation             1509                         in=['1410'] out=['1509'] sigmoid
+387 reshapeStatic          y.3                          in=['kpts.1'] out=['y.3'] target=[1, 4, 3, -1]
+388 slice                  1515                         in=['y.3'] out=['1515'] start=0 end=2 stride=1 axis=1
+389 loadConstantND         1121                         in=[] out=['1121'] shape=[2, 8400] data=('float', 16800)
+390 add                    1516                         in=['1515', '1121'] out=['1516'] alpha=0.0
+391 multiplyBroadcastable  a.3                          in=['1516', '1120'] out=['a.3'] 
+392 slice                  1520                         in=['y.3'] out=['1520'] start=2 end=3 stride=1 axis=1
+393 activation             1521                         in=['1520'] out=['1521'] sigmoid
+394 concatND               a                            in=['a.3', '1521'] out=['a'] axis=2 interleave=False
+395 reshapeStatic          1525                         in=['a'] out=['1525'] target=[1, 12, -1]
+396 concatND               y                            in=['dbox', '1509', '1525'] out=['y'] axis=1 interleave=False
+397 transpose              transpose_1                  in=['y'] out=['1529'] axes=[0, 2, 1]
+398 splitND                1531                         in=['1529'] out=['1531_0', '1531_1', '1531_2'] axis=-1 n=3 sizes=[4, 1, 12]
+399 reduceMax              reduce_max_0                 in=['1531_1'] out=['reduce_max_0'] axes=[-1] keep=False all=False
+400 topK                   1540                         in=['reduce_max_0'] out=['1540_0', '1540_1'] axis=-1 K=300 useBottomK=False
+401 expandDims             ori_index                    in=['1540_1'] out=['ori_index'] axes=[-1]
+402 gatherAlongAxis        scores.3                     in=['1531_1', 'ori_index'] out=['scores.3'] axis=1
+403 reshapeStatic          1546                         in=['scores.3'] out=['1546'] target=[1, 300]
+404 topK                   scores.5                     in=['1546'] out=['scores.5_0', 'scores.5_1'] axis=-1 K=300 useBottomK=False
+405 loadConstantND         1550_after_broadcast         in=[] out=['1550_after_broadcast'] shape=[1, 300] data=('float', 300)
+406 stack                  stack_0                      in=['1550_after_broadcast', 'scores.5_1'] out=['stack_0'] axis=2
+407 gatherND               idx_transpose                in=['ori_index', 'stack_0'] out=['idx_transpose'] 
+408 expandDims             scores                       in=['scores.5_0'] out=['scores'] axes=[2]
+409 activation             _neg_y_1555                  in=['scores.5_1'] out=['_neg_y_1555'] linear
+410 add                    1555                         in=['_neg_y_1555', 'scores.5_1'] out=['1555'] alpha=0.0
+411 expandDims             1556                         in=['1555'] out=['1556'] axes=[2]
+412 tile                   1559                         in=['idx_transpose'] out=['1559'] reps=[1, 1, 4]
+413 gatherAlongAxis        boxes                        in=['1531_0', '1559'] out=['boxes'] axis=1
+414 tile                   1562                         in=['idx_transpose'] out=['1562'] reps=[1, 1, 12]
+415 gatherAlongAxis        kpts                         in=['1531_2', '1562'] out=['kpts'] axis=1
+416 activation             cast_19                      in=['1556'] out=['conf'] linear
+417 concatND               1565                         in=['boxes', 'scores', 'conf', 'kpts'] out=['var_1565'] axis=-1 interleave=False
